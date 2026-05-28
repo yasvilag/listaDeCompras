@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Compras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>Lista de Compras</h1>
+      <p>Organize seus itens de maneira leve e moderna, com um visual bonito e funcional.</p>
+    </header>
+
+    <form id="item-form" class="item-form">
+      <input id="item-input" type="text" placeholder="Digite um item..." aria-label="Novo item" />
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <section class="list-section">
+      <ul id="shopping-list" class="shopping-list" aria-live="polite"></ul>
+    </section>
+
+    <div class="actions">
+      <button id="clear-completed">Limpar comprados</button>
+      <button id="clear-all">Limpar tudo</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

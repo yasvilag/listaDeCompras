@@ -1,0 +1,189 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --accent: #22c55e;
+  --border: rgba(99, 102, 241, 0.18);
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #eef2ff 0%, #f4f6fb 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at top left, rgba(99, 102, 241, 0.14), transparent 20%),
+                    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.08), transparent 18%);
+  pointer-events: none;
+}
+
+.app-shell {
+  max-width: 620px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 2rem;
+  box-shadow: 0 30px 80px rgba(99, 102, 241, 0.08);
+}
+
+header h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 36rem;
+  line-height: 1.7;
+}
+
+.item-form {
+  display: flex;
+  gap: 0.9rem;
+  margin: 2rem 0;
+}
+
+.item-form input {
+  flex: 1;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 1.2rem;
+  font-size: 1rem;
+  background: #f8fbff;
+  color: var(--text);
+}
+
+.item-form input::placeholder {
+  color: rgba(107, 114, 128, 0.65);
+}
+
+.item-form button {
+  padding: 1.1rem 1.5rem;
+  border: none;
+  border-radius: 1.2rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 14px 28px rgba(99, 102, 241, 0.18);
+}
+
+.item-form button:hover {
+  transform: translateY(-2px);
+}
+
+.shopping-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.shopping-item {
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #fafbff;
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  border-radius: 1.5rem;
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.06);
+}
+
+.shopping-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex: 1;
+  cursor: pointer;
+}
+
+.shopping-item input[type="checkbox"] {
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--accent);
+}
+
+.shopping-item span {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.shopping-item span.completed {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.item-actions button {
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.actions button {
+  flex: 1;
+  padding: 1rem 1rem;
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 1.2rem;
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.actions button:hover {
+  background: #eef2ff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    margin: 1.5rem;
+    padding: 1.8rem;
+  }
+
+  .item-form {
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
